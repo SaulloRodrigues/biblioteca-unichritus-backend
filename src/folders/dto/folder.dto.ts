@@ -3,7 +3,7 @@
 // Certifique-se de ter 'class-validator' e 'class-transformer' instalados
 // npm install class-validator class-transformer
 import { ApiProperty } from '@nestjs/swagger';
-import { FolderRole } from 'generated/prisma/enums';
+import { FolderRole } from '@prisma/client';
 import { IsEnum, IsNotEmpty, IsString } from 'class-validator';
 
 export class CreateFolderDto {

@@ -2,7 +2,7 @@ import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import { ValidationPipe } from '@nestjs/common';
-import { seedSuperUser } from './seed/superuser.seed';
+import { apiReference } from '@scalar/nestjs-api-reference';
 
 
 async function bootstrap() {
@@ -15,16 +15,33 @@ async function bootstrap() {
     transform: true
   }));
 
+  app.enableCors();
+  app.setGlobalPrefix("api/v1");
   const config = new DocumentBuilder()
-  .setTitle("Unichristus Biblioteca API")
-  .setDescription("Esta api se trata de todo o fluxo e regra de négocios do aplicativo de bibliteca da universidade de fortaleza. Nesta api esta sendo utilizad Supabase com banco de dados e prisma como ORM para relações SQL.")
-  .setVersion("1.0")
-  .addBearerAuth()
-  .build();
+    .setTitle("Unichristus Biblioteca API")
+    .addBearerAuth()
+    .setVersion("1.0")
+    .build();
 
   const document = SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup("docs", app, document);
-  
-  await app.listen(process.env.PORT ?? 3000);
+  SwaggerModule.setup('openapi', app, document, {
+    ui: process.env.APP_ENABLE_DOCS === 'true',
+    jsonDocumentUrl: '/openapi-json',
+  });
+
+  app.use(
+    '/docs',
+    apiReference({
+      url: '/openapi-json',
+      theme: 'none',
+      hideDarkModeToggle: true,
+      showDeveloperTools: 'never',
+    }),
+  );
+
+  const port = Number(process.env.APP_PORT) || 3000;
+
+  await app.listen(port, '0.0.0.0');
+
 }
 bootstrap();

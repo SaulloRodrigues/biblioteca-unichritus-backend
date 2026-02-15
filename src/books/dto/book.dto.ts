@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { BookType } from 'generated/prisma/enums';
+import { BookType } from '@prisma/client';
 import {
   IsString,
   IsNotEmpty,

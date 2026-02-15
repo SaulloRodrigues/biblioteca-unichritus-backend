@@ -3,9 +3,8 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { Prisma } from 'generated/prisma/client';
-import { CopyStatus, BookCondition } from 'generated/prisma/enums';
-import { PrismaService } from 'src/prisma.service';
+import { Prisma, CopyStatus, BookCondition } from '@prisma/client';
+import { PrismaService } from 'src/prisma/prisma.service';
 import { CreateBookDto, FilterBooksDto } from './dto/book.dto';
 import { UpdateBookDto } from './dto/book.dto';
 

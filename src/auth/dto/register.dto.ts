@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsEmail, IsEnum, IsNotEmpty, IsOptional, IsString, MinLength } from 'class-validator';
-import { Role } from 'generated/prisma/enums';
+import { Role } from '@prisma/client';
 
 /**
  * DTO para cadastro de usuário.

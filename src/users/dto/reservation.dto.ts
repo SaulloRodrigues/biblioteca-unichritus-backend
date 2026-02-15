@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { ReservationStatus } from 'generated/prisma/enums';
+import { ReservationStatus } from '@prisma/client';
 
 export class ReservationResponseDto {
   @ApiProperty({

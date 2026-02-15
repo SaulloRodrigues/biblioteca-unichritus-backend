@@ -1,7 +1,6 @@
 import { ConflictException, ForbiddenException, Injectable, NotFoundException } from '@nestjs/common';
-import { Prisma } from 'generated/prisma/client';
-import { FolderRole } from 'generated/prisma/enums';
-import { PrismaService } from 'src/prisma.service';
+import { Prisma, FolderRole } from '@prisma/client';
+import { PrismaService } from 'src/prisma/prisma.service';
 
 @Injectable()
 export class FoldersService {

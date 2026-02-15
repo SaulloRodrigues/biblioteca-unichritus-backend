@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { LoanStatus } from 'generated/prisma/enums';
+import { LoanStatus } from '@prisma/client';
 
 export class LoanResponseDto {
   @ApiProperty({

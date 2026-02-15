@@ -1,5 +1,5 @@
 import { INestApplication } from "@nestjs/common";
-import { PrismaService } from "src/prisma.service";
+import { PrismaService } from "src/prisma/prisma.service";
 import * as argon2 from "argon2";
 
 export async function seedSuperUser(app: INestApplication) {

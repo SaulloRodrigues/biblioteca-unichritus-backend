@@ -6,8 +6,8 @@ import {
   InternalServerErrorException,
   HttpException,
 } from '@nestjs/common';
-import { Prisma, User } from 'generated/prisma/client';
-import { PrismaService } from 'src/prisma.service';
+import { Prisma, User } from '@prisma/client';
+import { PrismaService } from 'src/prisma/prisma.service';
 
 @Injectable()
 export class UsersService {
