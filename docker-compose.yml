@@ -44,6 +44,8 @@ services:
       - migrator
     ports:
       - "3000:3000"
+    expose:
+      - "3000"
 
 volumes:
   pg_data:
