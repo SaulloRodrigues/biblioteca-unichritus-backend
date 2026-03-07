@@ -20,15 +20,13 @@ import { PrismaModule } from './prisma/prisma.module';
 
 @Module({
   imports: [AuthModule, UsersModule, ConfigModule.forRoot({
-    isGlobal: true
+    isGlobal: true,
+    envFilePath: '.env',
   }), FoldersModule, BooksModule, BookCopiesModule, CartModule, MailModule, LoanModule, PrismaModule],
   controllers: [AppController, AdminController],
   providers: [AppService, PrismaService, {
-      provide: APP_GUARD,
-      useClass: AuthGuard
-    }],
-  exports: [
-    PrismaService
-  ]
+    provide: APP_GUARD,
+    useClass: AuthGuard
+  }]
 })
-export class AppModule {}
+export class AppModule { }
